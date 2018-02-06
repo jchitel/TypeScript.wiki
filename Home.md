@@ -9,46 +9,286 @@ My initial impression is that this code needs to be way better organized, but un
 The repo is split into the following directories, with some files to highlight:
 
 - `/`: The root directory, containing high-level configuration files, fairly standard.
-  - `/.editorconfig`: Editor configuration, consumed by supporting editors (I believe VS Code supports this?)
-  - `/.git*`: Git configuration files. I should be able to ignore these
-  - `/.mailmap`: Seems to be a sort of address book for contributors
-  - `/.npmignore`: I've never dealt with publishing to NPM before, but I believe this specifies files to be ignored from an NPM package distribution, effectively controlling exactly what gets installed when a user installs the package. Seems like everything but bin/, lib/, and some top-level files are ignored.
-  - `/.travis.yml`: Travis build configuration file. Not used explicitly anywhere else so it can be assumed that this is just used by Travis. Should be able to ignore this.
-  - `/AUTHORS.md`: List of contributors
-  - `/CONTRIBUTING.md`: Instructions for contributors
-  - `/CopyrightNotice.txt`: Pretty self-explanatory
-  - `/Gulpfile.ts`: See "Gulp" section.
-  - `/issue_template.md`: Issue template for GitHub. Not sure why this isn't under .github/, but whatever
-  - `/Jakefile.js`: See "Jake" section.
-  - `/jenkins.sh`: Jenkins build script, not sure what calls it aside from netci.groovy.
-  - `/LICENSE.txt`: The TypeScript license file.
-  - `/netci.groovy`: Calls jenkins.sh, not referenced anywhere in the codebase.
-  - `/package-lock.json`: NPM package lock file. This file should never be marked modified unless dependencies are added.
-  - `/package.json`: See "package.json" section.
-  - `/pull_request_template.md`: Pull request template for GitHub. Not sure why this isn't under .github/, but whatever
-  - `/README.md`: TypeScript's main README. I shouldn't modify this.
-  - `/ThirdPartyNoticeText.txt`: Legal garbage
-  - `/tslint.json`: TSLint configuration
+  - `.editorconfig`: Editor configuration, consumed by supporting editors (I believe VS Code supports this?)
+  - `.git*`: Git configuration files. I should be able to ignore these
+  - `.mailmap`: Seems to be a sort of address book for contributors
+  - `.npmignore`: I've never dealt with publishing to NPM before, but I believe this specifies files to be ignored from an NPM package distribution, effectively controlling exactly what gets installed when a user installs the package. Seems like everything but bin/, lib/, and some top-level files are ignored.
+  - `.travis.yml`: Travis build configuration file. Not used explicitly anywhere else so it can be assumed that this is just used by Travis. Should be able to ignore this.
+  - `AUTHORS.md`: List of contributors
+  - `CONTRIBUTING.md`: Instructions for contributors
+  - `CopyrightNotice.txt`: Pretty self-explanatory
+  - `Gulpfile.ts`: See "Gulp" section.
+  - `issue_template.md`: Issue template for GitHub. Not sure why this isn't under .github/, but whatever
+  - `Jakefile.js`: See "Jake" section.
+  - `jenkins.sh`: Jenkins build script, not sure what calls it aside from netci.groovy.
+  - `LICENSE.txt`: The TypeScript license file.
+  - `netci.groovy`: Calls jenkins.sh, not referenced anywhere in the codebase.
+  - `package-lock.json`: NPM package lock file. This file should never be marked modified unless dependencies are added.
+  - `package.json`: See "package.json" section.
+  - `pull_request_template.md`: Pull request template for GitHub. Not sure why this isn't under .github/, but whatever
+  - `README.md`: TypeScript's main README. I shouldn't modify this.
+  - `ThirdPartyNoticeText.txt`: Legal garbage
+  - `tslint.json`: TSLint configuration
 - `/.vscode/`: Contains VS Code task configurations
 - `/bin/`: TypeScript's entry-point files
-  - `/bin/tsc`: TypeScript compiler (calls lib/tsc.js)
-  - `/bin/tsserver`: TypeScript language server (calls lib/tsserver.js)
+  - `tsc`: TypeScript compiler (calls lib/tsc.js)
+  - `tsserver`: TypeScript language server (calls lib/tsserver.js)
 - `/doc/`: Miscellaneous documentation (links to external documentation, and the spec, which is extremely outdated)
 - `/lib/`: Contains the latest built typescript library files, for use for compiling fresh copies of the source. Also the destination directory for compiled results.
-  - `/lib/{locale}/`: A subdirectory for each locale supported by typescript. Each contains only a diagnosticMessages.generated.json file containing localized messages.
-  - `/lib/lib.*.d.ts`: All library type definition files available to programs written in typescript
-  - `/lib/*.d.ts`: Internal typescript type definitions (?)
-  - `/lib/*.js`: Compiled typescript libraries (all?)
+  - `{locale}/`: A subdirectory for each locale supported by typescript. Each contains only a diagnosticMessages.generated.json file containing localized messages.
+  - `lib.*.d.ts`: All library type definition files available to programs written in typescript
+  - `*.d.ts`: Internal typescript type definitions (?)
+  - `*.js`: Compiled typescript libraries (all?)
 - `/scripts/`: Local build/utility scripts, can probably ignore these
 - `/src/`: The typescript source code
-  - `/src/compiler/`: Source code for compilation (?)
-  - `/src/harness/`: Test harness (?)
-  - `/src/lib/`: Source type definition files
-  - `/src/loc/`: Source data for localized messages
-  - `/src/server/`: Source code for language server
-  - `/src/services/`: No clue what this directory is for, generally (?)
-  - `/src/tsconfig-base.json`: Base config, extended by a tsconfig in each subdirectory
+  - `compiler/`: Source code for compilation (?)
+  - `harness/`: Test harness (?)
+  - `lib/`: Source type definition files
+  - `loc/`: Source data for localized messages
+  - `server/`: Source code for language server
+  - `services/`: No clue what this directory is for, generally (?)
+  - `tsconfig-base.json`: Base config, extended by a tsconfig in each subdirectory
 - `/tests/`: All sorts of tests (TODO)
+
+## Source files and dependencies
+
+This is the list of source files:
+
+- `/src/compiler/`
+  - `transformers/`
+    - `module/`
+      - `es2015.ts`
+      - `module.ts`
+      - `system.ts`
+    - `destructuring.ts`
+    - `es5.ts`
+    - `es2015.ts`
+    - `es2016.ts`
+    - `es2017.ts`
+    - `esnext.ts`
+    - `generators.ts`
+    - `jsx.ts`
+    - `ts.ts`
+    - `utilities.ts`
+  - `binder.ts`
+  - `builder.ts`
+  - `builderState.ts`
+  - `checker.ts`
+  - `commandLineParser.ts`
+  - `comments.ts`
+  - `core.ts`
+  - `declarationEmitter.ts`
+  - `diagnosticMessages.json`
+  - `emitter.ts`
+  - `factory.ts`
+  - `moduleNameResolver.ts`
+  - `parser.ts`
+  - `performance.ts`
+  - `program.ts`
+  - `resolutionCache.ts`
+  - `scanner.ts`
+  - `sourcemap.ts`
+  - `symbolWalker.ts`
+  - `sys.ts`
+  - `transformer.ts`
+  - `tsc.ts`
+  - `tsconfig.json`
+  - `types.ts`
+  - `utilities.ts`
+  - `visitor.ts`
+  - `watch.ts`
+  - `watchUtilities.ts`
+- `/src/harness/`
+  - `parallel/`
+    - `host.ts`
+    - `shared.ts`
+    - `worker.ts`
+  - `unittests/`
+    - `services/`
+      - `colorization.ts`
+      - `documentRegistry.ts`
+      - `patternMatcher.ts`
+      - `preProcessFile.ts`
+    - `asserts.ts`
+    - `builder.ts`
+    - `commandLineParsing.ts`
+    - `compileOnSave.ts`
+    - `configurationExtension.ts`
+    - `convertCompilerOptionsFromJson.ts`
+    - `convertToBase64.ts`
+    - `convertTypeAcquisitionFromJson.ts`
+    - `customTransforms.ts`
+    - `extractConstants.ts`
+    - `extractFunctions.ts`
+    - `extractRanges.ts`
+    - `extractTestHelpers.ts`
+    - `hostNewLineSupport.ts`
+    - `incrementalParser.ts`
+    - `initializeTSConfig.ts`
+    - `jsDocParsing.ts`
+    - `languageService.ts`
+    - `matchFiles.ts`
+    - `moduleResolution.ts`
+    - `printer.ts`
+    - `programMissingFiles.ts`
+    - `projectErrors.ts`
+    - `publicApi.ts`
+    - `reuseProgramStructure.ts`
+    - `session.ts`
+    - `symbolWalker.ts`
+    - `telemetry.ts`
+    - `textChanges.ts`
+    - `textStorage.ts`
+    - `transform.ts`
+    - `transpile.ts`
+    - `tsconfigParsing.ts`
+    - `tscWatchMode.ts`
+    - `tsserverProjectSystem.ts`
+    - `typingsInstaller.ts`
+    - `versionCache.ts`
+  - `compilerRunner.ts`
+  - `externalCompilerRunner.ts`
+  - `fourslash.ts`
+  - `fourslashRunner.ts`
+  - `harness.ts`
+  - `harnessLanguageService.ts`
+  - `instrumenter.ts`
+  - `loggedIO.ts`
+  - `projectsRunner.ts`
+  - `runner.ts`
+  - `runnerbase.ts`
+  - `rwcRunner.ts`
+  - `sourceMapRecorder.ts`
+  - `test262Runner.ts`
+  - `tsconfig.json`
+  - `typeWriter.ts`
+  - `virtualFileSystem.ts`
+  - `virtualFileSystemWithWatch.ts`
+- `/src/lib/`
+  - `dom.generated.d.ts`
+  - `dom.iterable.d.ts`
+  - `es5.d.ts`
+  - `es2015.collection.d.ts`
+  - `es2015.core.d.ts`
+  - `es2015.d.ts`
+  - `es2015.generator.d.ts`
+  - `es2015.iterable.d.ts`
+  - `es2015.promise.d.ts`
+  - `es2015.proxy.d.ts`
+  - `es2015.reflect.d.ts`
+  - `es2015.symbol.d.ts`
+  - `es2015.symbol.wellknown.d.ts`
+  - `es2015.array.include.d.ts`
+  - `es2016.d.ts`
+  - `es2017.d.ts`
+  - `es2017.intl.d.ts`
+  - `es2017.object.d.ts`
+  - `es2017.sharedmemory.d.ts`
+  - `es2017.string.d.ts`
+  - `es2017.typedarrays.d.ts`
+  - `es2018.d.ts`
+  - `esnext.array.d.ts`
+  - `esnext.asynciterable.d.ts`
+  - `esnext.d.ts`
+  - `esnext.promise.d.ts`
+  - `header.d.ts`
+  - `importes5.d.ts`
+  - `scripthost.d.ts`
+  - `webworker.generated.d.ts`
+  - `webworker.importscripts.d.ts`
+- `/src/server/`
+  - `cancellationToken/`
+    - `cancellationToken.ts`
+    - `tsconfig.json`
+  - `typingsInstaller/`
+    - `nodeTypingsInstaller.ts`
+    - `tsconfig.json`
+    - `typingsInstaller.ts`
+  - `watchGuard/`
+    - `tsconfig.json`
+    - `watchGuard.ts`
+  - `client.ts`
+  - `editorServices.ts`
+  - `project.ts`
+  - `protocol.ts`
+  - `scriptInfo.ts`
+  - `scriptVersionCache.ts`
+  - `server.ts`
+  - `session.ts`
+  - `shared.ts`
+  - `tsconfig.json`
+  - `tsconfig.library.json`
+  - `types.ts`
+  - `typesMap.json`
+  - `typingsCache.ts`
+  - `utilities.ts`
+- `/src/services/`
+  - `codefixes/`
+    - `addMissingInvocationForDecorator.ts`
+    - `correctQualifiedNameToIndexedAccessType.ts`
+    - `disableJsDiagnostics.ts`
+    - `fixAddMissingMember.ts`
+    - `fixAwaitInSyncFunction.ts`
+    - `fixCannotFindModule.ts`
+    - `fixClassDoesntImplementInheritedAbstractMember.ts`
+    - `fixClassIncorrectlyImplementsInterface.ts`
+    - `fixClassSuperMustPrecedeThisAccess.ts`
+    - `fixConstructorForDerivedNeedsSuperCall.ts`
+    - `fixes.ts`
+    - `fixExtendsInterfaceBecomesImplements.ts`
+    - `fixForgottenThisPropertyAccess.ts`
+    - `fixInvalidImportSyntax.ts`
+    - `fixJSDocTypes.ts`
+    - `fixSpelling.ts`
+    - `fixUnusedIdentifier.ts`
+    - `helpers.ts`
+    - `importFixes.ts`
+    - `inferFromUsage.ts`
+  - `formatting/`
+    - `formatting.ts`
+    - `formattingContext.ts`
+    - `formattingScanner.ts`
+    - `rule.ts`
+    - `rules.ts`
+    - `rulesMap.ts`
+    - `smartIndenter.ts`
+  - `refactors/`
+    - `annotateWithTypeFromJSDoc.ts`
+    - `convertFunctionToEs6Class.ts`
+    - `convertToEs6Module.ts`
+    - `extractSymbol.ts`
+    - `installTypesForPackage.ts`
+    - `refactors.ts`
+    - `useDefaultImport.ts`
+  - `breakpoints.ts`
+  - `classifier.ts`
+  - `codeFixProvider.ts`
+  - `completions.ts`
+  - `documentHighlights.ts`
+  - `documentRegistry.ts`
+  - `findAllReferences.ts`
+  - `goToDefinition.ts`
+  - `importTracker.ts`
+  - `jsDoc.ts`
+  - `jsTyping.ts`
+  - `navigateTo.ts`
+  - `navigationBar.ts`
+  - `outliningElementsCollector.ts`
+  - `pathCompletions.ts`
+  - `patternMatcher.ts`
+  - `preProcess.ts`
+  - `refactorProvider.ts`
+  - `rename.ts`
+  - `services.ts`
+  - `shims.ts`
+  - `signatureHelp.ts`
+  - `symbolDisplay.ts`
+  - `textChanges.ts`
+  - `transform.ts`
+  - `transpile.ts`
+  - `tsconfig.json`
+  - `types.ts`
+  - `utilities.ts`
 
 # Build
 
