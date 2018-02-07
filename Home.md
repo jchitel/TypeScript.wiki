@@ -52,7 +52,10 @@ The repo is split into the following directories, with some files to highlight:
 
 ## Source files and dependencies
 
-File classifications (note that lines are calculated using CLOC, which ignores comments and whitespace):
+
+### File Size Classifications
+
+NOTE: that lines are calculated using CLOC, which ignores comments and whitespace
 
 - INFINITESSIMAL: 0-2
 - NANOSCOPIC: 3-4
@@ -70,7 +73,9 @@ File classifications (note that lines are calculated using CLOC, which ignores c
 - LEVIATHAN: 8193-16384
 - GALACTIC: 16385-32768 <-- how... just how could you have let things get this way?
 
-This is the list of source files: (TOTAL AVG: HUGE (153931 loc / 236 files = 652))
+### Full list with sizes
+
+TOTAL AVG: HUGE (153931 loc / 236 files = 652)
 
 - `/src/compiler/` (AVG: MASSIVE (1783))
   - `transformers/` (AVG: HUGE (906))
@@ -307,6 +312,108 @@ This is the list of source files: (TOTAL AVG: HUGE (153931 loc / 236 files = 652
   - `tsconfig.json`: MEDIUM (81)
   - `types.ts`: HUGE (648)
   - `utilities.ts`: MASSIVE (1082)
+
+### Dependencies
+
+- ++: actual declaration, fully resolved
+- +: references the actual declaration somewhere else
+- (NONE): not resolved yet
+
+Compiler:
+- tsc.ts ++
+  - program.ts ++
+    - sys.ts ++
+      - core.ts +
+    - emitter.ts ++
+      - checker.ts ++
+        - moduleNameResolver.ts ++
+          - core.ts +
+          - diagnosticInformationMap.generated.ts ++
+            - types.ts +
+        - binder.ts ++
+          - utilities.ts ++
+            - sys.ts ++
+              - core.ts +
+          - parser.ts ++
+            - utilities.ts +
+            - scanner.ts ++
+              - core.ts +
+              - diagnosticInformationMap.generated.ts +
+        - symbolWalker.ts ++
+      - transformer.ts ++
+        - visitor.ts ++
+          - checker.ts +
+          - factory.ts ++
+            - core.ts +
+            - utilities.ts +
+          - utilities.ts +
+        - transformers/utilities.ts ++
+        - transformers/ts.ts ++
+          - factory.ts +
+          - visitor.ts +
+          - transformers/destructuring.ts ++
+            - factory.ts +
+            - visitor.ts +
+        - transformers/jsx.ts ++
+          - factory.ts +
+          - visitor.ts +
+          - transformers/esnext.ts +
+        - transformers/esnext.ts ++
+          - factory.ts +
+          - visitor.ts +
+          - transformers/es2017.ts +
+        - transformers/es2017.ts ++
+          - factory.ts +
+          - visitor.ts +
+        - transformers/es2016.ts ++
+          - factory.ts +
+          - visitor.ts +
+        - transformers/es2015.ts ++
+          - factory.ts +
+          - visitor.ts +
+          - transformers/destructuring.ts +
+        - transformers/generators.ts ++
+          - factory.ts +
+          - visitor.ts +
+        - transformers/es5.ts ++
+          - factory.ts +
+          - visitor.ts +
+        - transformers/module/module.ts ++
+          - factory.ts +
+          - visitor.ts +
+          - transformers/destructuring.ts +
+        - transformers/module/system.ts ++
+          - factory.ts +
+          - visitor.ts +
+          - transformers/destructuring.ts +
+        - transformers/module/es2015.ts ++
+          - factory.ts +
+          - visitor.ts +
+      - declarationEmitter.ts ++
+        - checker.ts +
+      - sourcemap.ts ++
+        - checker.ts +
+      - comments.ts ++
+        - sourcemap.ts +
+    - core.ts ++
+      - types.ts ++
+      - performance.ts ++
+  - watch.ts ++
+    - program.ts +
+    - builder.ts ++
+      - builderState.ts ++
+        - program.ts +
+    - resolutionCache.ts ++
+      - types.ts +
+      - core.ts +
+      - watchUtilities.ts ++
+        - core.ts +
+  - commandLineParser.ts ++
+    - sys.ts +
+    - types.ts +
+    - core.ts +
+    - diagnosticInformationMap.generated.ts +
+    - parser.ts +
 
 # Build
 
