@@ -315,103 +315,100 @@ TOTAL AVG: HUGE (153931 loc / 236 files = 652)
 
 ### Dependencies
 
-- ++: actual declaration, fully resolved
-- +: references the actual declaration somewhere else
-
 Compiler:
-- tsc.ts ++ NO DEPENDENTS
-  - program.ts ++ DEPENDENTS (3): tsc.ts, watch.ts, builderState.ts
-    - sys.ts ++ DEPENDENTS (3): program.ts, utilities.ts, commandLineParser.ts
-      - core.ts +
-    - emitter.ts ++ DEPENDENTS (1): program.ts
-      - checker.ts ++ DEPENDENTS (4): emitter.ts, visitor.ts, declarationEmitter.ts, sourcemap.ts
-        - moduleNameResolver.ts ++ DEPENDENTS (1): checker.ts
-          - core.ts +
-          - diagnosticInformationMap.generated.ts ++ DEPENDENTS (3): moduleNameResolver.ts, scanner.ts, commandLineParser.ts
-            - types.ts +
-        - binder.ts ++ DEPENDENTS (1): checker.ts
-          - utilities.ts ++ DEPENDENTS (4): binder.ts, parser.ts, factory.ts, visitor.ts
-            - sys.ts +
-          - parser.ts ++ DEPENDENTS (2): binder.ts, commandLineParser.ts
-            - utilities.ts +
-            - scanner.ts ++ DEPENDENTS (1): parser.ts
-              - core.ts +
-              - diagnosticInformationMap.generated.ts +
-        - symbolWalker.ts ++ DEPENDENTS (1): checker.ts
-      - transformer.ts ++ DEPENDENTS (1): emitter.ts
-        - visitor.ts ++ DEPENDENTS (13): transformer.ts, transformers/ts.ts, transformers/destructuring.ts, transformers/jsx.ts, transformers/esnext.ts, transformers/es2017.ts, transformers/es2016.ts, transformers/es2015.ts, transformers/generators.ts, transformers/es5.ts, transformers/module/module.ts, transformers/module/system.ts, transformers/module/es2015.ts
-          - checker.ts +
-          - factory.ts ++ DEPENDENTS (13): visitor.ts, transformers/ts.ts, transformers/destructuring.ts, transformers/jsx.ts, transformers/esnext.ts, transformers/es2017.ts, transformers/es2016.ts, transformers/es2015.ts, transformers/generators.ts, transformers/es5.ts, transformers/module/module.ts, transformers/module/system.ts, transformers/module/es2015.ts
-            - core.ts +
-            - utilities.ts +
-          - utilities.ts +
-        - transformers/utilities.ts ++ DEPENDENTS (1): transformer.ts
-        - transformers/ts.ts ++ DEPENDENTS (1): transformer.ts
-          - factory.ts +
-          - visitor.ts +
-          - transformers/destructuring.ts ++ DEPENDENTS (4): transformers/ts.ts, transformers/es2015.ts, transformers/module/module.ts, transformers/module/system.ts
-            - factory.ts +
-            - visitor.ts +
-        - transformers/jsx.ts ++ DEPENDENTS (1): transformer.ts
-          - factory.ts +
-          - visitor.ts +
-          - transformers/esnext.ts +
-        - transformers/esnext.ts ++ DEPENDENTS (2): transformer.ts, transformers/jsx.ts
-          - factory.ts +
-          - visitor.ts +
-          - transformers/es2017.ts +
-        - transformers/es2017.ts ++ DEPENDENTS (2): transformer.ts, transformers/esnext.ts
-          - factory.ts +
-          - visitor.ts +
-        - transformers/es2016.ts ++ DEPENDENTS (1): transformer.ts
-          - factory.ts +
-          - visitor.ts +
-        - transformers/es2015.ts ++ DEPENDENTS (1): transformer.ts
-          - factory.ts +
-          - visitor.ts +
-          - transformers/destructuring.ts +
-        - transformers/generators.ts ++ DEPENDENTS (1): transformer.ts
-          - factory.ts +
-          - visitor.ts +
-        - transformers/es5.ts ++ DEPENDENTS (1): transformer.ts
-          - factory.ts +
-          - visitor.ts +
-        - transformers/module/module.ts ++ DEPENDENTS (1): transformer.ts
-          - factory.ts +
-          - visitor.ts +
-          - transformers/destructuring.ts +
-        - transformers/module/system.ts ++ DEPENDENTS (1): transformer.ts
-          - factory.ts +
-          - visitor.ts +
-          - transformers/destructuring.ts +
-        - transformers/module/es2015.ts ++ DEPENDENTS (1): transformer.ts
-          - factory.ts +
-          - visitor.ts +
-      - declarationEmitter.ts ++ DEPENDENTS (1): emitter.ts
-        - checker.ts +
-      - sourcemap.ts ++ DEPENDENTS (2): emitter.ts, comments.ts
-        - checker.ts +
-      - comments.ts ++ DEPENDENTS (1): emitter.ts
-        - sourcemap.ts +
-    - core.ts ++ DEPENDENTS (8): moduleNameResolver.ts, sys.ts, scanner.ts, factory.ts, program.ts, resolutionCache.ts, watchUtilities.ts, commandLineParser.ts
-      - types.ts ++ DEPENDENTS (4): core.ts, diagnosticInformationMap.generated.ts, resolutionCache.ts, commandLineParser.ts
-      - performance.ts ++ DEPENDENTS (1): core.ts
-  - watch.ts ++ DEPENDENTS (1): tsc.ts
-    - program.ts +
-    - builder.ts ++ DEPENDENTS (1): watch.ts
-      - builderState.ts ++ DEPENDENTS (1): builderState.ts
-        - program.ts +
-    - resolutionCache.ts ++ DEPENDENTS (1): watch.ts
-      - types.ts +
-      - core.ts +
-      - watchUtilities.ts ++ DEPENDENTS (1): resolutionCache.ts
-        - core.ts +
-  - commandLineParser.ts ++ DEPENDENTS (1): tsc.ts
-    - sys.ts +
-    - types.ts +
-    - core.ts +
-    - diagnosticInformationMap.generated.ts +
-    - parser.ts +
+- **tsc.ts** NO DEPENDENTS
+  - **program.ts** DEPENDENTS (3): tsc.ts, watch.ts, builderState.ts
+    - **sys.ts** DEPENDENTS (3): program.ts, utilities.ts, commandLineParser.ts
+      - *core.ts*
+    - **emitter.ts** DEPENDENTS (1): program.ts
+      - **checker.ts** DEPENDENTS (4): emitter.ts, visitor.ts, declarationEmitter.ts, sourcemap.ts
+        - **moduleNameResolver.ts** DEPENDENTS (1): checker.ts
+          - *core.ts*
+          - **diagnosticInformationMap.generated.ts** DEPENDENTS (3): moduleNameResolver.ts, scanner.ts, commandLineParser.ts
+            - *types.ts*
+        - **binder.ts** DEPENDENTS (1): checker.ts
+          - **utilities.ts** DEPENDENTS (4): binder.ts, parser.ts, factory.ts, visitor.ts
+            - *sys.ts*
+          - **parser.ts** DEPENDENTS (2): binder.ts, commandLineParser.ts
+            - *utilities.ts*
+            - **scanner.ts** DEPENDENTS (1): parser.ts
+              - *core.ts*
+              - *diagnosticInformationMap.generated.ts*
+        - **symbolWalker.ts** DEPENDENTS (1): checker.ts
+      - **transformer.ts** DEPENDENTS (1): emitter.ts
+        - **visitor.ts** DEPENDENTS (13): transformer.ts, transformers/ts.ts, transformers/destructuring.ts, transformers/jsx.ts, transformers/esnext.ts, transformers/es2017.ts, transformers/es2016.ts, transformers/es2015.ts, transformers/generators.ts, transformers/es5.ts, transformers/module/module.ts, transformers/module/system.ts, transformers/module/es2015.ts
+          - *checker.ts*
+          - **factory.ts** DEPENDENTS (13): visitor.ts, transformers/ts.ts, transformers/destructuring.ts, transformers/jsx.ts, transformers/esnext.ts, transformers/es2017.ts, transformers/es2016.ts, transformers/es2015.ts, transformers/generators.ts, transformers/es5.ts, transformers/module/module.ts, transformers/module/system.ts, transformers/module/es2015.ts
+            - *core.ts*
+            - *utilities.ts*
+          - *utilities.ts*
+        - **transformers/utilities.ts** DEPENDENTS (1): transformer.ts
+        - **transformers/ts.ts** DEPENDENTS (1): transformer.ts
+          - *factory.ts*
+          - *visitor.ts*
+          - **transformers/destructuring.ts** DEPENDENTS (4): transformers/ts.ts, transformers/es2015.ts, transformers/module/module.ts, transformers/module/system.ts
+            - *factory.ts*
+            - *visitor.ts*
+        - **transformers/jsx.ts** DEPENDENTS (1): transformer.ts
+          - *factory.ts*
+          - *visitor.ts*
+          - *transformers/esnext.ts*
+        - **transformers/esnext.ts** DEPENDENTS (2): transformer.ts, transformers/jsx.ts
+          - *factory.ts*
+          - *visitor.ts*
+          - *transformers/es2017.ts*
+        - **transformers/es2017.ts** DEPENDENTS (2): transformer.ts, transformers/esnext.ts
+          - *factory.ts*
+          - *visitor.ts*
+        - **transformers/es2016.ts** DEPENDENTS (1): transformer.ts
+          - *factory.ts*
+          - *visitor.ts*
+        - **transformers/es2015.ts** DEPENDENTS (1): transformer.ts
+          - *factory.ts*
+          - *visitor.ts*
+          - *transformers/destructuring.ts*
+        - **transformers/generators.ts** DEPENDENTS (1): transformer.ts
+          - *factory.ts*
+          - *visitor.ts*
+        - **transformers/es5.ts** DEPENDENTS (1): transformer.ts
+          - *factory.ts*
+          - *visitor.ts*
+        - **transformers/module/module.ts** DEPENDENTS (1): transformer.ts
+          - *factory.ts*
+          - *visitor.ts*
+          - *transformers/destructuring.ts*
+        - **transformers/module/system.ts** DEPENDENTS (1): transformer.ts
+          - *factory.ts*
+          - *visitor.ts*
+          - *transformers/destructuring.ts*
+        - **transformers/module/es2015.ts** DEPENDENTS (1): transformer.ts
+          - *factory.ts*
+          - *visitor.ts*
+      - **declarationEmitter.ts** DEPENDENTS (1): emitter.ts
+        - *checker.ts*
+      - **sourcemap.ts** DEPENDENTS (2): emitter.ts, comments.ts
+        - *checker.ts*
+      - **comments.ts** DEPENDENTS (1): emitter.ts
+        - *sourcemap.ts*
+    - **core.ts** DEPENDENTS (8): moduleNameResolver.ts, sys.ts, scanner.ts, factory.ts, program.ts, resolutionCache.ts, watchUtilities.ts, commandLineParser.ts
+      - **types.ts** DEPENDENTS (4): core.ts, diagnosticInformationMap.generated.ts, resolutionCache.ts, commandLineParser.ts
+      - **performance.ts** DEPENDENTS (1): core.ts
+  - **watch.ts** DEPENDENTS (1): tsc.ts
+    - *program.ts*
+    - **builder.ts** DEPENDENTS (1): watch.ts
+      - **builderState.ts** DEPENDENTS (1): builderState.ts
+        - *program.ts*
+    - **resolutionCache.ts** DEPENDENTS (1): watch.ts
+      - *types.ts*
+      - *core.ts*
+      - **watchUtilities.ts** DEPENDENTS (1): resolutionCache.ts
+        - *core.ts*
+  - **commandLineParser.ts** DEPENDENTS (1): tsc.ts
+    - *sys.ts*
+    - *types.ts*
+    - *core.ts*
+    - *diagnosticInformationMap.generated.ts*
+    - *parser.ts*
 
 # Build
 
