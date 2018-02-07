@@ -70,7 +70,7 @@ File classifications (note that lines are calculated using CLOC, which ignores c
 - LEVIATHAN: 8193-16384
 - GALACTIC: 16385-32768 <-- how... just how could you have let things get this way?
 
-This is the list of source files: (TOTAL AVG: HUGE (652))
+This is the list of source files: (TOTAL AVG: HUGE (153931 loc / 236 files = 652))
 
 - `/src/compiler/` (AVG: MASSIVE (1783))
   - `transformers/` (AVG: HUGE (906))
