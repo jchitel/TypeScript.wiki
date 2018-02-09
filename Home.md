@@ -4,7 +4,7 @@ I've spent probably a total of 6 hours looking at the TypeScript source code in 
 
 My initial impression is that this code needs to be way better organized, but unfortunately I'll likely never be able to make a crack at refactoring it because I'm not a core member of the TypeScript team. This means I'll just have to bite the bullet and jump into the massive ocean that is this source code.
 
-- [Project Organization](Project_Organization)
+- [Project Organization](Project-Organization)
 
 ## Source files and dependencies
 
