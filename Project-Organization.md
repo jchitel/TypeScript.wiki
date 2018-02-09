@@ -1,5 +1,3 @@
-# Project Organization
-
 The repo is split into the following directories, with some files to highlight:
 
 - `/`: The root directory, containing high-level configuration files, fairly standard.
