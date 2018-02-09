@@ -1,5 +1,3 @@
-# Source files and dependencies
-
 ## File Size Classifications
 
 NOTE: that lines are calculated using CLOC, which ignores comments and whitespace
