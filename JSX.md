@@ -1,5 +1,3 @@
-# JSX
-
 This section provides documentation for the feature of upgrading JSX semantics in TypeScript to be more flexible and require fewer special cases in the language. The [issue](https://github.com/Microsoft/TypeScript/issues/14729) describes the problem.
 
 ## Current State
