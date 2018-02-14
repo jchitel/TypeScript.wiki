@@ -94,4 +94,34 @@ interface JsxExpression extends Expression {
 
 ### Semantics
 
-TODO
+This section will describe the current process of type checking JSX in TypeScript.
+
+#### Elements
+
+Elements are the main syntax types of JSX, so they will be the first types to be described. The other types (self-closing elements and fragments) will be heavily based off of this section.
+
+`checkExpression()` is the primary entry point for type checking of expression types, and the main workflow of this function calls into the `checkExpressionWorker()` function, which switches on the type of expression. This handles the following types of JSX-related "expressions":
+
+- `JsxExpression`: sub-expressions in JSX attributes and children (`checkJsxExpression`)
+- `JsxElement`: two-tagged JSX elements with children (`checkJsxElement`)
+- `JsxSelfClosingElement`: one-tagged JSX elements with no children (`checkJsxSelfClosingElement`)
+- `JsxFragment`: JSX elements with only children, no tag names, and no attributes (`checkJsxFragment`)
+- `JsxAttributes`: Groups of JSX attributes (`checkJsxAttributes`)
+
+This section will be primarily associated with the `checkJsxElement()` function.
+
+**`checkJsxElement`**:
+
+This function checks the opening and closing tags of the element (including the children) and returns the resolved "global" JSX element type according to the `JSX.Element` definition.
+
+It calls `checkJsxOpeningLikeElementOrOpeningFragment` to check the opening element and children, then it calls `isJsxIntrinsicIdentifier` to determine if the tag is an intrinsic tag or an expression. If it is intrinsic, it calls `getIntrinsicTagSymbol` to get the resolved tag; if not, it calls `checkExpression` on the tag name, because it could be anything at that point. Then it calls `getJsxGlobalElementType` to get the global element type.
+
+**`checkJsxOpeningLikeElementOrOpeningFragment`**:
+
+If the element is not a fragment, it calls `checkGrammarJsxElement` to verify that the element is valid. Then it calls `checkJsxPreconditions` on the element. Then it uses `getJsxNamespace` and some other logic to resolve the JSX namespace ("React" or other according to `jsxFactory`) and marks that namespace as "used". Then, if it isn't a fragment, it calls `checkJsxAttributesAssignableToTagNameAttributes`; if it is, it calls `checkJsxChildren`.
+
+**`getIntrinsicTagSymbol`**:
+
+**`getJsxNamespace`**:
+
+**`checkJsxAttribute`**:
